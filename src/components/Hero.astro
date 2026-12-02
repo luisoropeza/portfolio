@@ -1,0 +1,120 @@
+---
+import Corners from './Corners.astro';
+import { profile, stats } from '../data/portfolio';
+---
+
+<section id="top" class="hero grid">
+  <div class="container layout">
+    <div class="intro">
+      <span class="tag">{profile.tagline}</span>
+      <h1>{profile.nameLines[0]}<br />{profile.nameLines[1]}</h1>
+      <p>{profile.summary}</p>
+      <div class="actions">
+        <a class="btn bp primary" href="#projects"><Corners />View projects</a>
+        <a class="btn bp secondary" href="#contact"><Corners />Get in touch</a>
+      </div>
+    </div>
+    <dl class="stats bp">
+      <Corners />
+      {
+        stats.map((s) => (
+          <div class="stat">
+            <dt>{s.label}</dt>
+            <dd>{s.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .hero {
+    border-bottom: 1px solid var(--rule);
+  }
+  .layout {
+    padding-block: 96px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+    gap: 48px;
+    align-items: center;
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  h1 {
+    margin: 0;
+    font: 600 clamp(52px, 8vw, 104px) / 0.92 var(--condensed);
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+  p {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    max-width: 540px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 6px;
+  }
+  .primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .primary:hover {
+    background: var(--accent-dark);
+    color: #fff;
+  }
+  .secondary {
+    color: var(--ink);
+    background: var(--bg);
+  }
+
+  .stats {
+    margin: 0;
+    background: rgba(242, 242, 243, 0.85);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stat {
+    padding: 24px;
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  .stat:nth-of-type(odd) {
+    border-right: 1px solid var(--rule);
+  }
+  .stat:nth-of-type(-n + 2) {
+    border-bottom: 1px solid var(--rule);
+  }
+  dd {
+    margin: 0;
+    font: 600 48px/1 var(--condensed);
+    color: var(--accent);
+  }
+  dt {
+    font-size: 14px;
+    color: var(--ink-3);
+  }
+
+  @media (max-width: 640px) {
+    .layout {
+      padding-block: 64px;
+    }
+    .stat {
+      padding: 18px;
+    }
+    dd {
+      font-size: 40px;
+    }
+  }
+</style>

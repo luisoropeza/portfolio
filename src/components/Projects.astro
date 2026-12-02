@@ -1,0 +1,87 @@
+---
+import Corners from './Corners.astro';
+import SectionHeading from './SectionHeading.astro';
+import { projects } from '../data/portfolio';
+---
+
+<section id="projects" class="section">
+  <SectionHeading tag="02 / Projects" title="Selected work" />
+  <div class="cards">
+    {
+      projects.map((p) => (
+        <article class="card bp">
+          <Corners />
+          <div class="shot grid" role="img" aria-label={`${p.name} screenshot placeholder`}>
+            [PROJECT SCREENSHOT]
+          </div>
+          <div class="title-row">
+            <h3>{p.name}</h3>
+            <span class="tag kind">{p.kind}</span>
+          </div>
+          <p>{p.description}</p>
+          <ul>
+            {p.stack.map((t) => (
+              <li class="chip">{t}</li>
+            ))}
+          </ul>
+          <a href={p.url} class="tag" target="_blank" rel="noopener noreferrer">
+            View on GitHub →
+          </a>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+    gap: 32px;
+  }
+  .card {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .shot {
+    height: 190px;
+    border: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: 600 14px var(--condensed);
+    letter-spacing: 0.12em;
+    color: var(--accent);
+  }
+  .title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  h3 {
+    margin: 0;
+    font: 600 32px var(--condensed);
+    text-transform: uppercase;
+  }
+  .kind {
+    color: var(--ink-3);
+  }
+  p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+</style>

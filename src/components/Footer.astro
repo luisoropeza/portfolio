@@ -1,0 +1,25 @@
+---
+import { profile } from '../data/portfolio';
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="container bar tag">
+    <span>© {year} {profile.name}</span>
+    <span>{profile.location}</span>
+  </div>
+</footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--rule);
+  }
+  .bar {
+    padding-block: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    color: var(--ink-3);
+  }
+</style>
