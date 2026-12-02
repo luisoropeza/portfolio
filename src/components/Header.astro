@@ -1,0 +1,55 @@
+---
+import { nav, profile } from '../data/portfolio';
+---
+
+<header class="site-header">
+  <div class="container bar">
+    <a href="#top" class="brand">{profile.initials} <span>/ {profile.title}</span></a>
+    <nav aria-label="Main">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+  }
+  .bar {
+    padding-block: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    color: var(--ink);
+    text-decoration: none;
+    font: 600 20px var(--condensed);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .brand span {
+    color: var(--accent);
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 26px;
+  }
+  nav a {
+    color: var(--ink-2);
+    text-decoration: none;
+    font: 600 14px var(--condensed);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  nav a:hover {
+    color: var(--accent);
+  }
+</style>

@@ -1,0 +1,68 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { jobs } from '../data/portfolio';
+---
+
+<section id="career" class="section">
+  <SectionHeading tag="03 / Career path" title="Where I've worked" />
+  <ol class="jobs">
+    {
+      jobs.map((job) => (
+        <li class="job">
+          <div class="meta">
+            <span class="tag">{job.dates}</span>
+            <h3>{job.company}</h3>
+            <span class="role">{job.role}</span>
+          </div>
+          <ul>
+            {job.points.map((p) => (
+              <li>{p}</li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .jobs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    border-top: 2px solid var(--ink);
+  }
+  .job {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 12px 48px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  h3 {
+    margin: 0;
+    font: 600 30px/1.05 var(--condensed);
+    text-transform: uppercase;
+  }
+  .role {
+    font-size: 14px;
+    color: var(--ink-3);
+  }
+  ul {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+</style>

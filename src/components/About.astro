@@ -1,0 +1,80 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { about, skills } from '../data/portfolio';
+---
+
+<section id="about" class="section">
+  <SectionHeading tag="01 / About me" title={about.heading} />
+  <div class="cols">
+    <div class="text">
+      {about.paragraphs.map((p) => <p>{p}</p>)}
+      <p class="langs">{about.languages}</p>
+    </div>
+    <div class="skills">
+      {
+        skills.map((s) => (
+          <div class="skill">
+            <h3 class="tag">{s.area}</h3>
+            <ul>
+              {s.items.map((t) => (
+                <li class="chip">{t}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .section {
+    gap: 36px;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 40px;
+  }
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink-2);
+  }
+  .text p {
+    margin: 0;
+  }
+  .langs {
+    font-size: 14px;
+    color: var(--ink-3);
+  }
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+  }
+  .skill {
+    padding: 18px;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .skill h3 {
+    margin: 0;
+    color: var(--ink);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+</style>
